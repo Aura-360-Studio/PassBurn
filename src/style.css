@@ -919,6 +919,13 @@ input:-webkit-autofill:active{
     gap: 1.5rem;
     padding-bottom: 2rem;
   }
+
+  /* Increase gap between mobile stats cards */
+  #mobile-stats .stats-grid {
+    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 /* Modal Styles */
