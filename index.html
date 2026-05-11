@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brutally Honest | Password Roaster</title>
+  <meta name="description" content="Get a severe verbal lashing for your terrible password choices.">
+</head>
+<body>
+  <!-- Hidden template for social sharing -->
+  <div id="share-card-template" class="share-card">
+    <div class="share-header">
+      <div class="share-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3e3e" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>PASSBURN</span>
+      </div>
+      <div class="share-badge">BRUTALLY HONEST</div>
+    </div>
+    
+    <div class="share-body">
+      <div class="share-mascot-container">
+        <img id="share-mascot" src="" alt="Mascot">
+      </div>
+      <h2 id="share-headline">STRENGTH: WEAK</h2>
+      <p id="share-roast">"Your password is a joke. Even my grandma could crack this."</p>
+    </div>
+
+    <div class="share-footer">
+      <div class="share-stat">
+        <span class="label">CRACK TIME</span>
+        <span class="value" id="share-crack-time">11 SECONDS</span>
+      </div>
+      <div class="share-qr-placeholder">
+        <div class="qr-text">SCANNED AT PASSBURN.APP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Preview Modal -->
+  <div id="share-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="close-modal">&times;</button>
+      
+      <div class="modal-header">
+        <div class="modal-logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3>ROAST COMPLETE</h3>
+        <p>Ready to burn your friends?</p>
+      </div>
+
+      <div class="share-preview-container">
+        <div id="share-preview-image"></div>
+        <div class="loading-spinner"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="action-btn" id="modal-download">
+          <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></div>
+          <span>Save</span>
+        </button>
+        <button class="action-btn primary" id="modal-twitter">
+          <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></div>
+          <span>Post</span>
+        </button>
+        <button class="action-btn" id="modal-copy">
+          <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></div>
+          <span>Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- Desktop Sidebar (Hidden on Mobile App View) -->
+    <aside class="desktop-sidebar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h1>BRUTALLY HONEST</h1>
+        <span style="font-size: 0.6rem; letter-spacing: 2px;">PASSWORD ROASTER</span>
+      </div>
+
+      <div class="stats-grid">
+        <!-- Re-used in mobile stats screen -->
+        <div class="stat-card">
+          <h3>Strength Meter</h3>
+          <div class="strength-value" id="strength-value">WEAK</div>
+          <div class="strength-segments" id="strength-segments" style="display: flex; gap: 4px; height: 6px;">
+            <div class="segment" style="flex: 1; background: rgba(255,255,255,0.05); border-radius: 2px;"></div>
+            <div class="segment" style="flex: 1; background: rgba(255,255,255,0.05); border-radius: 2px;"></div>
+            <div class="segment" style="flex: 1; background: rgba(255,255,255,0.05); border-radius: 2px;"></div>
+            <div class="segment" style="flex: 1; background: rgba(255,255,255,0.05); border-radius: 2px;"></div>
+            <div class="segment" style="flex: 1; background: rgba(255,255,255,0.05); border-radius: 2px;"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>Entropy Score</h3>
+          <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 100px;">
+             <svg width="80" height="80" viewBox="0 0 100 100">
+               <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8" />
+               <circle id="entropy-circle" cx="50" cy="50" r="45" fill="none" stroke="var(--accent-red)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="283" transform="rotate(-90 50 50)" style="transition: stroke-dashoffset 0.5s ease;" />
+             </svg>
+             <div style="position: absolute; text-align: center;">
+               <div style="font-size: 1.5rem; font-weight: 800;" id="entropy-score">0</div>
+               <div style="font-size: 0.5rem; color: var(--text-vdim);">/ 128</div>
+             </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>Crack Time</h3>
+          <div class="crack-time" id="crack-time">11 SECONDS</div>
+        </div>
+
+        <div class="aura-credits">
+          <p>PassBurn is an experiment from <strong>Aura Labs</strong>.</p>
+          <p>To explore more procedural interfaces, check our <a href="https://labs.aura360studio.com/" target="_blank">lab</a>.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- App Header (Mobile Only) -->
+      <header class="app-header">
+        <div class="logo-small">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>PASSBURN</span>
+        </div>
+        <div class="privacy-pill">PRIVACY SECURED</div>
+      </header>
+
+      <!-- Screen 1: Roast -->
+      <div id="screen-roast" class="app-screen active">
+        <div class="quote-section">
+          <p>"A strong password is like underwear. Change it regularly and don't share it with anyone."</p>
+        </div>
+
+        <section class="input-section">
+          <div class="pill-input-bar">
+            <div class="password-input-container">
+              <input type="password" id="password-input" placeholder="Roast my password...">
+            </div>
+            <button class="roast-btn-circular" id="roast-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="roast-card" id="roast-card">
+          <div class="mascot-container">
+            <img src="/score0.png" alt="Mascot">
+          </div>
+          <div class="roast-content">
+            <h2 id="roast-title">Ready?</h2>
+            <p class="roast-text" id="roast-text">I'm waiting to judge your poor choices.</p>
+            <button id="share-btn" class="share-verdict-btn">
+              SHARE ROAST
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Screen 2: Stats -->
+      <div id="screen-stats" class="app-screen">
+        <h2 class="screen-title">SECURITY METRICS</h2>
+        <div class="mobile-stats-container" id="mobile-stats">
+          <!-- Populated by JS cloning -->
+        </div>
+      </div>
+
+      <!-- Screen 3: Tips -->
+      <div id="screen-tips" class="app-screen">
+        <h2 class="screen-title">IMPROVEMENT PLAN</h2>
+        <div class="feedback-grid">
+          <div class="feedback-card wrong">
+            <h3>WHAT'S WRONG?</h3>
+            <ul class="feedback-list" id="wrong-list"></ul>
+          </div>
+          <div class="feedback-card improve">
+            <h3>HOW TO FIX</h3>
+            <ul class="feedback-list" id="improve-list"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-screen="screen-roast">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Roast</span>
+      </button>
+      <button class="nav-item" data-screen="screen-stats">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Stats</span>
+      </button>
+      <button class="nav-item" data-screen="screen-tips">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>Tips</span>
+      </button>
+    </nav>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
