@@ -204,27 +204,24 @@ aside {
 .input-section {
   position: fixed;
   bottom: 2rem;
-  left: calc(320px + 2rem);
+  left: calc(320px + 2rem); /* Respect desktop sidebar */
   right: 2rem;
-  z-index: 1000;
-  margin: 0;
-  animation: slideUp 0.5s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.pill-input-bar {
   background: rgba(15, 15, 15, 0.8);
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   border-radius: 60px;
   padding: 0.8rem 1rem;
-  width: 100%;
+  z-index: 1000;
+  margin: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.5s ease;
+}
+
+.pill-input-bar {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
 }
 
 @keyframes slideUp {
@@ -697,6 +694,14 @@ input:-webkit-autofill:active{
   color: var(--text-vdim);
 }
 
+.powered-by-final {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.05);
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
 .aura-credits strong {
   color: var(--text-main);
   font-weight: 700;
@@ -890,19 +895,19 @@ input:-webkit-autofill:active{
     left: 1rem;
     right: 1rem;
     width: auto;
-    background: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-  }
-
-  .pill-input-bar {
     background: rgba(20, 20, 20, 0.95);
     backdrop-filter: blur(20px);
     border: 1px solid var(--border-color);
     border-radius: 60px;
     padding: 0.6rem 0.8rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .pill-input-bar {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
   }
 
   .nav-item {
