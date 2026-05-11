@@ -758,6 +758,27 @@ input:-webkit-autofill:active{
   letter-spacing: 0.5px;
 }
 
+.app-footer-attribution {
+  margin-top: 3rem;
+  text-align: center;
+  padding-bottom: 2rem;
+  opacity: 0.5;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.app-footer-attribution a {
+  color: var(--accent-red);
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.app-footer-attribution a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 @media (max-width: 1024px) {
   #app {
     grid-template-columns: 1fr;
