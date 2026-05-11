@@ -10,7 +10,12 @@ const roastTemplates = {
     "My grandmother's secret cookie recipe is better protected than your entire digital life.",
     "This password is the digital equivalent of leaving your front door wide open with a 'FREE TV' sign.",
     "Absolute garbage. If your security was a person, they'd be a cardboard cutout of a guard.",
-    "Hackers don't even need to crack this. They just need to think about it for a second."
+    "Hackers don't even need to crack this. They just need to think about it for a second.",
+    "Nothing? Wow, even hackers are disappointed in you.",
+    "Bro... that's not a password, that's a whisper.",
+    "This is what happens when you let autocorrect choose your life decisions.",
+    "Weak sauce. I’ve seen stronger tea.",
+    "My 5-year-old nephew's password is harder. And he uses crayons."
   ],
   score1: [
     "Slightly better than '123456', but not by much. Try putting some effort in for once.",
@@ -18,7 +23,8 @@ const roastTemplates = {
     "You're basically inviting the internet to your identity theft party. Hope you like paperwork.",
     "This password is like a bike lock made of dry pasta. Looks okay until someone touches it.",
     "It's better than nothing, but 'nothing' is a dangerously low bar to clear.",
-    "You're like a bank with a glass vault. Everyone can see your stuff, and it's barely protected."
+    "You're like a bank with a glass vault. Everyone can see your stuff, and it's barely protected.",
+    "This might survive a sneeze. A small one."
   ],
   score2: [
     "Dangerously average. You're the 'plain vanilla' of password security.",
@@ -26,7 +32,10 @@ const roastTemplates = {
     "You're halfway to being secure. And halfway to being completely vulnerable.",
     "This password is like a screen door on a submarine. It exists, but why?",
     "You're in the 'Participation Trophy' category of cybersecurity. Congratulations on trying.",
-    "It's a password, sure. But so is 'hunter2'. Let that sink in for a second."
+    "It's a password, sure. But so is 'hunter2'. Let that sink in for a second.",
+    "Okay... you're trying. But hackers are still yawning.",
+    "Medium. Like your life choices. Safe but boring.",
+    "Not terrible. Not great. Schrödinger's password."
   ],
   score3: [
     "Actually decent. I'm almost impressed, which is a weird feeling for me.",
@@ -34,7 +43,10 @@ const roastTemplates = {
     "You're getting warmer. But remember, hackers are getting faster too.",
     "A solid effort. You're now 'annoying' to hack instead of 'easy' to hack.",
     "You've clearly put some thought into this. Did you use a generator or just a very smart cat?",
-    "I'm 80% sure I couldn't crack this in under a minute. That's a compliment."
+    "I'm 80% sure I couldn't crack this in under a minute. That's a compliment.",
+    "Finally some spine! Still crackable in a few days if you reuse it.",
+    "Strong-ish. I respect the effort. Barely.",
+    "This might survive a lunch break attack. Progress!"
   ],
   score4: [
     "Wow, a real password. Did you find this in a high-security museum?",
@@ -42,8 +54,24 @@ const roastTemplates = {
     "Impressive. It might actually take a supercomputer more than a day to ruin you.",
     "You're the 1%. The 1% that won't have their bank account drained this afternoon.",
     "This is so strong it's almost suspicious. Who are you hiding from? The NSA?",
-    "I'm actually struggling to find an insult. That's how good it is. You absolute nerd."
+    "I'm actually struggling to find an insult. That's how good it is. You absolute nerd.",
+    "GOD MODE ACTIVATED. Even Rajinikanth would approve.",
+    "This password laughs at quantum computers.",
+    "You're basically unhackable. For now. Don't ruin it by writing it on a post-it."
   ]
+};
+
+const specialRoasts = {
+  common: [
+    "123456? You're literally in every data breach top 10. Congrats on being predictable.",
+    "password? Original. Did you also name your dog 'Dog'?",
+    "qwerty? Keyboard walk. Next you'll tell me your PIN is 2580.",
+    "iloveyou? Aww, does your ex still have access?",
+    "letmein? Security guards everywhere just facepalmed."
+  ],
+  keyboard: "Keyboard pattern detected. You're basically giving them the map.",
+  numbersOnly: "Only numbers? That's not a password, that's your phone unlock code from 2005.",
+  lettersOnly: "Letters only? My grandma's shopping list is more secure."
 };
 
 const scoreTitles = {
@@ -68,6 +96,7 @@ const strengthSegments = document.querySelectorAll('.segment');
 const entropyCircle = document.getElementById('entropy-circle');
 
 let lastPassword = '';
+let currentScore = 0;
 
 const duplicateRoasts = [
   "How many times will you check for this dabba password? Change it and check again!",
@@ -82,7 +111,19 @@ const duplicateRoasts = [
 const strengthLevels = ['PATHETIC', 'WEAK', 'OKAYish', 'STRONG', 'GOD-LIKE'];
 const strengthColors = ['#ff3e3e', '#ff9f43', '#f1c40f', '#2ecc71', '#00ffa3'];
 
-function getRoast(score) {
+function getRoast(pw, score) {
+  const lower = pw.toLowerCase();
+  
+  // Special checks
+  const commons = ['123456','12345678','password','qwerty','abc123','letmein','iloveyou','welcome','admin','monkey'];
+  if (commons.some(c => lower.includes(c))) {
+    return specialRoasts.common[Math.floor(Math.random() * specialRoasts.common.length)];
+  }
+  
+  if (/qwerty|asdf|zxcv|qazwsx/i.test(lower)) return specialRoasts.keyboard;
+  if (/^[0-9]+$/.test(pw)) return specialRoasts.numbersOnly;
+  if (/^[a-zA-Z]+$/.test(pw)) return specialRoasts.lettersOnly;
+
   const templates = roastTemplates[`score${score}`];
   return templates[Math.floor(Math.random() * templates.length)];
 }
@@ -104,11 +145,11 @@ function analyzePassword() {
 
   lastPassword = password;
   const result = zxcvbn(password);
-  const score = result.score;
+  currentScore = result.score;
 
   // Show card & update face
   roastCard.classList.add('visible');
-  updateReactionFace(score);
+  updateReactionFace(currentScore);
   
   // Hide onboarding guide
   const welcomeHint = document.querySelector('.welcome-hint');
@@ -116,18 +157,18 @@ function analyzePassword() {
   shareBtn.style.display = 'inline-flex';
 
   // Update Roast
-  roastTitle.innerText = getTitle(score);
-  roastText.innerText = getRoast(score);
+  roastTitle.innerText = getTitle(currentScore);
+  roastText.innerText = getRoast(password, currentScore);
 
   // Update Stats
-  strengthValue.innerText = strengthLevels[score];
-  strengthValue.style.color = strengthColors[score];
+  strengthValue.innerText = strengthLevels[currentScore];
+  strengthValue.style.color = strengthColors[currentScore];
   
   // Update Segments
   strengthSegments.forEach((seg, i) => {
-    if (i <= score) {
-      seg.style.background = strengthColors[score];
-      seg.style.boxShadow = `0 0 10px ${strengthColors[score]}44`;
+    if (i <= currentScore) {
+      seg.style.background = strengthColors[currentScore];
+      seg.style.boxShadow = `0 0 10px ${strengthColors[currentScore]}44`;
     } else {
       seg.style.background = 'rgba(255,255,255,0.05)';
       seg.style.boxShadow = 'none';
@@ -144,11 +185,11 @@ function analyzePassword() {
   allEntropyScores.forEach(el => el.innerText = entropy);
   allEntropyCircles.forEach(el => {
     el.style.strokeDashoffset = offset;
-    el.style.stroke = strengthColors[score];
+    el.style.stroke = strengthColors[currentScore];
   });
 
   crackTime.innerText = result.crack_times_display.offline_fast_hashing_1e10_per_second.toUpperCase();
-  crackTime.style.color = score >= 3 ? '#00ffa3' : '#ff9f43';
+  crackTime.style.color = currentScore >= 3 ? '#00ffa3' : '#ff9f43';
 
   // Update all crack times
   document.querySelectorAll('#crack-time').forEach(el => {
