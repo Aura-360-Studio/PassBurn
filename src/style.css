@@ -204,17 +204,27 @@ aside {
 .input-section {
   position: fixed;
   bottom: 2rem;
-  left: calc(320px + 2rem); /* Respect desktop sidebar */
+  left: calc(320px + 2rem);
   right: 2rem;
+  z-index: 1000;
+  margin: 0;
+  animation: slideUp 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pill-input-bar {
   background: rgba(15, 15, 15, 0.8);
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   border-radius: 60px;
   padding: 0.8rem 1rem;
-  z-index: 1000;
-  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  animation: slideUp 0.5s ease;
 }
 
 @keyframes slideUp {
@@ -759,12 +769,12 @@ input:-webkit-autofill:active{
 }
 
 .app-footer-attribution {
-  margin-top: 3rem;
+  margin-top: 1rem;
   text-align: center;
-  padding-bottom: 2rem;
   opacity: 0.5;
-  font-size: 0.7rem;
-  letter-spacing: 1px;
+  font-size: 0.75rem;
+  padding: 1rem;
+  width: 100%;
 }
 
 .app-footer-attribution a {
@@ -880,6 +890,19 @@ input:-webkit-autofill:active{
     left: 1rem;
     right: 1rem;
     width: auto;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .pill-input-bar {
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 60px;
+    padding: 0.6rem 0.8rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   }
 
   .nav-item {
