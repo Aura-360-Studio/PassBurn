@@ -109,6 +109,11 @@ function analyzePassword() {
   // Show card & update face
   roastCard.classList.add('visible');
   updateReactionFace(score);
+  
+  // Hide onboarding guide
+  const welcomeHint = document.querySelector('.welcome-hint');
+  if (welcomeHint) welcomeHint.style.display = 'none';
+  shareBtn.style.display = 'inline-flex';
 
   // Update Roast
   roastTitle.innerText = getTitle(score);
